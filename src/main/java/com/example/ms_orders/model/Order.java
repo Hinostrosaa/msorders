@@ -1,7 +1,5 @@
 package com.example.ms_orders.model;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -10,32 +8,34 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Getter
-@Setter
 @Entity
 @Table(name = "orders")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Order {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  private String customer;
 
-    private String client;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private String status;
+  private LocalDateTime date;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrderItem> items;
+  private String status;
 
-    private BigDecimal total;
+  private Double total;
 
-    public void setDate(LocalDate now) {
-        throw new UnsupportedOperationException("Unimplemented method 'setDate'");
-    }
+  @OneToMany(cascade = CascadeType.ALL)
+  @JoinColumn(name = "order_id")
+  private List<OrderItem> items;
 }

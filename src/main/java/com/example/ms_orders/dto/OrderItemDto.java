@@ -1,18 +1,17 @@
 package com.example.ms_orders.dto;
 
-import com.example.ms_orders.model.OrderItem;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
 import lombok.Data;
 
-
 @Data
-public class OrderItemDto {
-    private Long id;
-    private Integer quantity;
-    private ProductDto product;
+public class OrderItemDTO {
+  @NotNull(message = "Debe especificar el ID del producto")
+  @Min(value = 1, message = "Ha ingresado un producto no valido")
+  private Long productId;
 
-    public OrderItemDto(OrderItem item, ProductDto product) {
-        this.id = item.getId();
-        this.quantity = item.getQuantity();
-        this.product = product;
-    }
+  @NotNull(message = "La cantidad es obligatoria")
+  @Min(value = 1, message = "La cantidad debe ser al menos 1")
+  private Integer quantity;
 }
